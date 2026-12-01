@@ -1,0 +1,34 @@
+name: Offline menu checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/**'
+      - 'servo-lunch-1day.json'
+      - 'dining-sync/*.mjs'
+      - '.github/workflows/offline-checks.yml'
+  pull_request:
+    paths:
+      - 'examples/**'
+      - 'servo-lunch-1day.json'
+      - 'dining-sync/*.mjs'
+      - '.github/workflows/offline-checks.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check dining-sync/sync_all.mjs
+      - run: node --check dining-sync/ai_filter.mjs
+      - run: node --test examples/preview-menu.test.mjs
