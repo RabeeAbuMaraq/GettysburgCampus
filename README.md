@@ -21,7 +21,8 @@ Run these commands from the repository root with Node.js. They check the JavaScr
 ```sh
 node --check dining-sync/sync_all.mjs
 node --check dining-sync/ai_filter.mjs
-node -e 'const {result:[menu]} = require("./servo-lunch-1day.json"); console.log(menu.strMenuForDate, menu.menuRecipes)'
+node examples/preview-menu.mjs
+node --test examples/preview-menu.test.mjs
 ```
 
-The live sync requires configured Supabase and menu-classification credentials. Use the saved fixture for a local walkthrough. A next step for reproducibility is a fixture-based preview of the cleaned menu and an iOS build guide for a shareable project configuration.
+The [offline preview](examples/preview-menu.mjs) formats the saved service date and removes whitespace and duplicate display entries. The menu stays in source order. The live sync uses separate classification and persistence logic and requires configured credentials. The public iOS build still needs a shareable Xcode project configuration.
